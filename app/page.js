@@ -44,7 +44,7 @@ export default function HomePage() {
           <div className="logo">&lt;Josué Santos/&gt;</div>
           <div className="subtitle">Backend Developer</div>
           <nav className="social-links">
-            <a href="https://www.linkedin.com/in/josue-s-67066311b/" target="_blank" aria-label="LinkedIn" rel="noreferrer">
+            <a href="https://www.linkedin.com/in/josu%C3%A9-s-67066311b/" target="_blank" aria-label="LinkedIn" rel="noreferrer">
               <i className="fab fa-linkedin"></i>
             </a>
             <a href="https://github.com/josue12322" target="_blank" aria-label="GitHub" rel="noreferrer">
