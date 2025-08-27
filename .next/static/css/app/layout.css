@@ -1,0 +1,791 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[12].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[12].use[3]!./style.css ***!
+  \*******************************************************************************************************************************************************************************************************************************************************/
+/* Reset e Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f8fafc;           /* light background */
+    --bg-alt: #f1f5f9;       /* section alternate */
+    --text: #0f172a;         /* primary text */
+    --muted: #475569;        /* muted text */
+    --border: #e2e8f0;       /* borders */
+    --card: #ffffff;         /* card background */
+    --primary: #2563eb;      /* blue primary */
+    --primary-600: #1d4ed8;  /* hover */
+    --primary-100: #dbeafe;  /* subtle background */
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Header */
+.header {
+    background-color: rgba(30, 41, 59, 0.95);
+    -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+    padding: 15px 0;
+    border-bottom: 1px solid #334155;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.header .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.header .subtitle {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin-left: 20px;
+}
+
+.header .social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.header .social-links a {
+    color: #94a3b8;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.header .social-links a:hover {
+    color: #60a5fa;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #1e293b 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px; /* Para compensar o header fixo */
+    position: relative;
+    overflow: hidden;
+}
+
+/* New: hero content layout */
+.hero .hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero .hero-text {
+    flex: 1 1;
+    text-align: left;
+}
+
+.hero .hero-avatar {
+    flex: 0 0 auto;
+}
+
+.hero .avatar-circle {
+    /* Instagram-like gradient ring */
+    --ring-size: 12px;
+    --ring: conic-gradient(#4cc3ff, #6a5cff, #b34cff, #ff4db2, #4cc3ff);
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    padding: var(--ring-size); /* creates the ring */
+    background: var(--ring);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+}
+
+/* inner circle for the photo */
+.hero .avatar-circle::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #0f172a; /* replace with background-image if desired */
+    background-size: cover;
+    background-position: center;
+}
+
+/* To set a custom photo, you can override via inline style: style="--avatar-url:url('minha-foto.jpg')" */
+/* The variable is optional; if not set, the background-color fallback above remains. */
+.hero .avatar-circle::before {
+    background-image: var(--avatar-url, none);
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.hero .wave {
+    display: inline-block;
+    animation: wave 2s infinite;
+    transform-origin: 70% 70%;
+}
+
+@keyframes wave {
+    0% { transform: rotate(0deg); }
+    10% { transform: rotate(14deg); }
+    20% { transform: rotate(-8deg); }
+    30% { transform: rotate(14deg); }
+    40% { transform: rotate(-4deg); }
+    50% { transform: rotate(10deg); }
+    60% { transform: rotate(0deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.hero .highlight {
+    color: #60a5fa;
+}
+
+.hero .tagline {
+    font-size: 1.5rem;
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.hero .description {
+    font-size: 1.1rem;
+    color: #cbd5e1;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn i {
+    margin-right: 10px;
+}
+
+.btn.primary {
+    background-color: #3b82f6;
+    color: #fff;
+    border: none;
+}
+
+.btn.primary:hover {
+    background-color: #2563eb;
+    transform: translateY(-3px);
+}
+
+.btn.secondary {
+    background-color: transparent;
+    color: #94a3b8;
+    border: 2px solid #475569;
+}
+
+.btn.secondary:hover {
+    background-color: #334155;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* Sections General */
+section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+section .subtitle {
+    font-size: 1.2rem;
+    color: #94a3b8;
+    margin-bottom: 60px;
+}
+
+/* Tech Stack */
+.tech-stack {
+    background-color: #1e293b;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-gap: 25px;
+    gap: 25px;
+}
+
+.tech-item {
+    background-color: rgba(30, 41, 59, 0.7);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 30px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.tech-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    border-color: #60a5fa;
+}
+
+.tech-item .icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.tech-item h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.tech-item p {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+}
+
+/* Experience Section */
+.experience {
+    background-color: #0f172a;
+}
+
+.experience-item {
+    background-color: rgba(30, 41, 59, 0.7);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.experience-item:hover {
+    border-color: #60a5fa;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.experience-item h3 {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.experience-item h4 {
+    font-size: 1.2rem;
+    color: #60a5fa;
+    margin-bottom: 10px;
+}
+
+.experience-item .details {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.experience-item .details i {
+    margin-right: 5px;
+}
+
+.experience-item .description {
+    font-size: 1rem;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.experience-item .technologies span {
+    display: inline-block;
+    background-color: #334155;
+    color: #cbd5e1;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+/* Projects Section */
+.projects {
+    background-color: #1e293b;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-gap: 25px;
+    gap: 25px;
+}
+
+.project-item {
+    background-color: rgba(30, 41, 59, 0.7);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.project-item:hover {
+    border-color: #60a5fa;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.project-item h3 {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.project-item .description {
+    font-size: 1rem;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.project-item .technologies span {
+    display: inline-block;
+    background-color: #334155;
+    color: #cbd5e1;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+/* Footer */
+.footer {
+    background-color: #0f172a;
+    border-top: 1px solid #334155;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-info .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.footer-info p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+.footer-social {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-social a {
+    color: #94a3b8;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+    color: #60a5fa;
+}
+
+.copyright {
+    color: #64748b;
+    font-size: 0.85rem;
+    margin-top: 20px;
+}
+
+.copyright i {
+    color: #ef4444;
+    margin: 0 5px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .header .subtitle {
+        margin-left: 0;
+    }
+
+    .hero .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero .hero-text {
+        text-align: center;
+    }
+
+    .hero .avatar-circle {
+        width: 280px;
+        height: 280px;
+        --ring-size: 10px;
+        margin: 0 auto 20px auto;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero .tagline {
+        font-size: 1.2rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    section h2 {
+        font-size: 2rem;
+    }
+
+    section .subtitle {
+        font-size: 1rem;
+    }
+
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-item {
+        padding: 20px;
+    }
+
+    .experience-item .details {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero .tagline {
+        font-size: 1rem;
+    }
+
+    .hero .description {
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+
+    section h2 {
+        font-size: 1.8rem;
+    }
+
+    section .subtitle {
+        font-size: 0.9rem;
+    }
+
+    .tech-item,
+    .experience-item,
+    .project-item {
+        padding: 20px;
+    }
+
+    .tech-item .icon {
+        font-size: 2.5rem;
+    }
+
+    .tech-item h3 {
+        font-size: 1.1rem;
+    }
+
+    .experience-item h3 {
+        font-size: 1.4rem;
+    }
+
+    .experience-item h4 {
+        font-size: 1rem;
+    }
+
+    .project-item h3 {
+        font-size: 1.2rem;
+    }
+
+    .footer-social a {
+        font-size: 1.2rem;
+    }
+}
+
+
+
+/* Theme overrides to align with lrostech-style landing page */
+:root {
+    --bg: #f8fafc;           /* light background */
+    --bg-alt: #f1f5f9;       /* section alternate */
+    --text: #0f172a;         /* primary text */
+    --muted: #475569;        /* muted text */
+    --border: #e2e8f0;       /* borders */
+    --card: #ffffff;         /* card background */
+    --primary: #2563eb;      /* blue primary */
+    --primary-600: #1d4ed8;  /* hover */
+    --primary-100: #dbeafe;  /* subtle background */
+}
+
+/* Header - light, clean */
+.header {
+    background-color: rgba(255,255,255,0.95);
+    -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+    border-bottom: 1px solid var(--border);
+}
+.header .logo {
+    color: var(--text);
+}
+.header .subtitle {
+    color: #64748b;
+}
+.header .social-links a {
+    color: #64748b;
+}
+.header .social-links a:hover {
+    color: var(--primary);
+}
+
+/* Hero - light gradient and left-aligned content */
+.hero {
+    background: radial-gradient(1200px 600px at 85% -10%, var(--primary-100), transparent 60%),
+                linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+}
+.hero h1 {
+    color: var(--text);
+}
+.hero .highlight { color: var(--primary); }
+.hero .tagline { color: #334155; }
+.hero .description { color: #475569; }
+.hero .hero-content { justify-content: space-between; }
+.hero .hero-text { text-align: left; }
+.hero-buttons { justify-content: flex-start; }
+.hero .avatar-circle {
+    /* keep gradient ring; no override here */
+}
+
+/* Buttons */
+.btn.primary {
+    background-color: var(--primary);
+    color: #fff;
+}
+.btn.primary:hover {
+    background-color: var(--primary-600);
+    transform: translateY(-2px);
+}
+.btn.secondary {
+    background-color: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+.btn.secondary:hover {
+    background-color: var(--primary-100);
+    color: var(--primary-600);
+    transform: translateY(-2px);
+}
+
+/* Sections */
+.tech-stack { background-color: var(--bg); }
+.experience { background-color: var(--bg-alt); }
+.projects   { background-color: var(--bg); }
+
+/* Cards */
+.tech-item, .experience-item, .project-item {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+}
+.tech-item:hover, .project-item:hover, .experience-item:hover {
+    border-color: var(--primary);
+    box-shadow: 0 12px 28px rgba(29, 78, 216, 0.15);
+}
+.tech-item h3, .project-item h3, .experience-item h3 { color: var(--text); }
+.experience-item h4 { color: var(--primary); }
+.tech-item p, .project-item .description, .experience-item .description { color: #475569; }
+.experience-item .details { color: #64748b; }
+.experience-item .technologies span, .project-item .technologies span {
+    background-color: #f8fafc;
+    color: #0f172a;
+    border: 1px solid var(--border);
+}
+
+/* Footer - keep dark, accent with primary on hover */
+.footer {
+    background-color: #0b1220;
+    border-top: 1px solid #111827;
+}
+.footer-info .logo { color: #fff; }
+.footer-info p { color: #94a3b8; }
+.footer-social a { color: #94a3b8; }
+.footer-social a:hover { color: var(--primary); }
+
+/* Ensure variables are defined with a valid selector for all browsers */
+html:root {
+    --bg: #f8fafc;
+    --bg-alt: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-600: #1d4ed8;
+    --primary-100: #dbeafe;
+}
+
+/* Light theme headings and subtitles */
+section h2 { color: var(--text); }
+section .subtitle { color: #475569; }
+
+/* Adjust general text colors in cards already set; ensure header shadows */
+.header { box-shadow: 0 4px 12px rgba(2,6,23,0.06); }
+
+/* Improve container spacing on hero for fixed header */
+.hero { padding-top: 120px; }
+
+/* Align hero text block */
+.hero .description { margin: 0 0 40px 0; max-width: 640px; }
+
+:root[data-theme="light"] {
+    --bg: #f8fafc;
+    --bg-alt: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-600: #1d4ed8;
+    --primary-100: #dbeafe;
+}
+:root[data-theme="dark"] {
+    --bg: #0b1220;
+    --bg-alt: #0f172a;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --border: #1f2937;
+    --card: #111827;
+    --primary: #60a5fa;
+    --primary-600: #3b82f6;
+    --primary-100: rgba(96,165,250,0.15);
+}
+
+/* Toggle button */
+.header .theme-toggle{
+  margin-left: 12px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  width: 38px; height: 38px; border-radius: 10px;
+  display: inline-flex; align-items:center; justify-content:center;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease, border-color .2s ease;
+}
+.header .theme-toggle:hover{ transform: translateY(-1px); border-color: var(--primary); color: var(--primary); }
+
+/* Make header layout wrap nicely with toggle */
+.header .container{ gap: 10px; }
+
+/* Use CSS variables everywhere already; just ensure components read from them */
+body{ background-color: var(--bg); color: var(--text); }
+section h2{ color: var(--text); }
+section .subtitle{ color: var(--muted); }
+
+/* Surfaces adapt */
+.tech-stack{ background-color: var(--bg); }
+.experience{ background-color: var(--bg-alt); }
+.projects{ background-color: var(--bg); }
+.tech-item,.experience-item,.project-item{ background-color: var(--card); border:1px solid var(--border); }
+.experience-item .details{ color: var(--muted); }
+.btn.primary{ background-color: var(--primary); }
+.btn.primary:hover{ background-color: var(--primary-600); }
+.btn.secondary{ color: var(--primary); border-color: var(--primary); }
+.btn.secondary:hover{ background-color: var(--primary-100); color: var(--primary-600); }
+
+/* Dark-specific tweaks */
+:root[data-theme="dark"] .header{ background-color: rgba(17,24,39,0.85); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-bottom:1px solid var(--border); box-shadow: none; }
+:root[data-theme="dark"] .footer{ background-color: #0b1220; border-top:1px solid #0b1220; }
+:root[data-theme="dark"] .hero{ background: linear-gradient(135deg, #111827 0%, #0f172a 50%, #111827 100%); }
+:root[data-theme="light"] .hero{ background: radial-gradient(1200px 600px at 85% -10%, var(--primary-100), transparent 60%), linear-gradient(180deg, #ffffff 0%, var(--bg) 100%); }
+
+/*!*************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[12].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[12].use[3]!./app/globals.css ***!
+  \*************************************************************************************************************************************************************************************************************************************************************/
+/* Next.js app-level resets or overrides can go here if needed */
+:root {}
+
