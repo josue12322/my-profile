@@ -1,0 +1,22 @@
+# Ignora arquivos e pastas comuns
+node_modules/
+.next/
+.env
+.DS_Store
+.idea/
+*.log
+temp/
+tmp/
+.tmp/
+public/imagens/*.tmp
+# Ignora arquivos do sistema
+*.swp
+*.swo
+# Ignora arquivos de configuração do editor
+.vscode/
+# Ignora arquivos de build
+build/
+dist/
+# Ignora arquivos de configuração do JetBrains
+*.iml
+
